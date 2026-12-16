@@ -459,6 +459,17 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   .reel figcaption b{font-size:1.15rem}
   .reel-nav button{width:38px;height:38px;font-size:1rem}
 }
+
+/* Titre accueil sur 2 lignes + occasions sur une ligne */
+.hero h1{max-width:none!important;font-size:clamp(2rem,5vw,3.6rem)!important;line-height:1.1}
+.hero h1 em{display:block;font-size:.62em;margin-top:.25em}
+.occ-line ul{flex-wrap:nowrap;white-space:nowrap;gap:0 1.4rem;font-size:clamp(.95rem,3.6vw,1.8rem)}
+.occ-line li{gap:1.4rem}
+@media (max-width:760px){
+  .hero h1{font-size:clamp(1.7rem,7.4vw,2.4rem)!important}
+  .occ-line ul{gap:0 .7rem}
+  .occ-line li{gap:.7rem}
+}
 </style>
 </head>
 <body>
@@ -484,8 +495,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   <section class="hero" id="accueil" aria-labelledby="hero-title">
     <img src="images/accueil-tables-hautes-jardin.webp" width="1199" height="794" alt="Tables hautes avec housses blanches installées dans un jardin pour une réception" fetchpriority="high" decoding="async">
     <div class="wrap hero-in">
-      <span class="label">Mariages · Anniversaires · Soirées</span>
-      <h1 id="hero-title">Location de tables hautes <em>à Lausanne</em></h1>
+      <h1 id="hero-title">Location de tables hautes <em>Lausanne et alentours</em></h1>
       <p class="hero-price"><b>CHF 20.–</b><span>par table, housse comprise</span></p>
       <div class="acts">
         <a class="btn btn-gold" href="#reserver">Réserver mes tables</a>
@@ -517,24 +527,6 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
           <p class="pr">CHF 20.– / table</p>
           <a class="btn btn-line" href="#reserver" data-color="Noires">Choisir le noir</a>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section panel" id="ambiances" aria-labelledby="amb-title">
-    <div class="wrap">
-      <div class="head reveal">
-        <span class="label">En situation</span>
-        <h2 id="amb-title">Pour toutes <em>vos fêtes</em></h2>
-      </div>
-      <div class="reel-wrap reveal">
-        <div class="reel" id="reel" tabindex="0" aria-label="Photos des tables, faites défiler">
-          <figure><img class="warm" src="images/tables-hautes-blanches-mariage.webp" width="800" height="900" loading="lazy" decoding="async" alt="Tables hautes blanches et fleurs pour un mariage en jardin"><figcaption><b>Mariages</b></figcaption></figure>
-          <figure><img class="warm" src="images/tables-hautes-noires-housses.webp" width="800" height="580" loading="lazy" decoding="async" alt="Tables hautes noires pour une soirée en salle"><figcaption><b>Soirées</b></figcaption></figure>
-          <figure><img class="warm" src="images/hero-tables-hautes-blanches.webp" width="800" height="600" loading="lazy" decoding="async" alt="Tables hautes blanches décorées pour une fête en plein air"><figcaption><b>Anniversaires</b></figcaption></figure>
-          <figure><img class="warm" src="images/table-haute-plateau-inox.webp" width="800" height="590" loading="lazy" decoding="async" alt="Plateau rond en inox d'une table haute avant la pose de la housse"><figcaption><b>Plateau inox</b></figcaption></figure>
-        </div>
-        <div class="reel-nav"><button type="button" id="prev" aria-label="Photo précédente">←</button><button type="button" id="next" aria-label="Photo suivante">→</button></div>
       </div>
     </div>
   </section>
@@ -659,12 +651,6 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
     btn.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
   });
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
-
-  const reel = $('#reel');
-  const step = (d) => { const f = reel.querySelector('figure'); reel.scrollBy({ left: d * (f.offsetWidth + 19), behavior: 'smooth' }); };
-  $('#prev').addEventListener('click', () => step(-1));
-  $('#next').addEventListener('click', () => step(1));
-  reel.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
 
   const q = $('#quantity'), total = $('#total'), detail = $('#total-detail'), bar = $('#bar-total');
   const color = () => document.querySelector('input[name=color]:checked').value;
